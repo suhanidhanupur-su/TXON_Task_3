@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markly — Bookmark Manager</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Markly home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3.5h12v17l-6-3.8-6 3.8z"/></svg>
+          </span>
+          <span>markly</span>
+        </a>
+        <button class="theme-button" id="themeButton" type="button" aria-label="Toggle theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/>
+          </svg>
+        </button>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">Personal library</p>
+        <h1>Keep the things<br />that inspire you.</h1>
+      </section>
+
+      <section class="composer" aria-label="Add a bookmark">
+        <form id="bookmarkForm" novalidate>
+          <div class="field title-field">
+            <label for="title">Name</label>
+            <input id="title" name="title" type="text" placeholder="e.g. Design inspiration" maxlength="80" required />
+          </div>
+          <div class="field url-field">
+            <label for="url">URL</label>
+            <input id="url" name="url" type="text" placeholder="paste.link.com" required />
+          </div>
+          <button class="add-button" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Add bookmark</span>
+          </button>
+        </form>
+        <p class="form-error" id="formError" role="alert"></p>
+      </section>
+
+      <section class="collection">
+        <div class="collection-heading">
+          <h2>Your collection</h2>
+          <span id="bookmarkCount">0 saved</span>
+        </div>
+        <div class="bookmarks" id="bookmarkList"></div>
+      </section>
+    </main>
+
+    <template id="bookmarkTemplate">
+      <article class="bookmark-card">
+        <a class="bookmark-link" target="_blank" rel="noopener noreferrer">
+          <span class="favicon" aria-hidden="true">
+            <img alt="" />
+          </span>
+          <span class="bookmark-copy">
+            <strong class="bookmark-title"></strong>
+            <span class="bookmark-url"></span>
+          </span>
+          <svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 5h5v5M19 5l-9 9M9 7H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-2"/>
+          </svg>
+        </a>
+        <button class="delete-button" type="button" aria-label="Delete bookmark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M8 7l1 13h6l1-13"/>
+          </svg>
+        </button>
+      </article>
+    </template>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
